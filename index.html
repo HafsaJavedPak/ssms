@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSMS - Sustainable Safety & Management Solutions</title>
+    <!-- SEO Best Practices -->
+    <meta name="description" content="Pakistan’s trusted QHSE partner since 2014. We don’t just supply equipment; we engineer a culture of safety. Book a free site audit.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette & Textures */
+            --bg-primary: #242424; /* Dark, matte concrete */
+            --brand-charcoal: #161616; /* Powder-coated industrial steel */
+            --accent-red: #E73D35; /* Semi-gloss industrial paint */
+            --accent-orange: #E8944B; /* Holographic data overlays */
+            --text-white: #FFFFFF;
+            --text-light-grey: #D0D0D0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-primary);
+            color: var(--text-light-grey);
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+            /* Allow body to scroll without breaking position: sticky */
+        }
+
+        /* Concrete/Industrial Texture Overlay */
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.04"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Subtle dust motes/light beams for atmosphere */
+        .dust-overlay {
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.015) 50%, transparent 60%);
+            animation: dust 25s linear infinite;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        @keyframes dust {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-5%, -5%) rotate(5deg); }
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 3rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 110;
+            box-sizing: border-box;
+            pointer-events: none; /* Let clicks pass through except on logos */
+        }
+
+        .nav-logo {
+            height: 90px; /* Ensure both logos have the same length */
+            width: auto;
+            object-fit: contain;
+            pointer-events: auto;
+        }
+
+        /* Trust Banner */
+        .trust-banner {
+            background-color: #1a1a1a;
+            padding: 5rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .trust-banner h3 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            color: var(--text-light-grey);
+            font-size: 0.9rem;
+            margin-bottom: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0 2rem;
+        }
+
+        .trust-logos-wrapper {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .trust-logos {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .trust-logos:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .trust-logos span {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #888;
+            filter: grayscale(100%);
+            transition: all 0.3s ease;
+            cursor: default;
+            display: inline-block;
+            margin: 0 4rem;
+        }
+
+        .trust-logos span:hover {
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Scroll Container */
+        .scroll-container {
+            height: 600vh; /* Increased for smoother scroll pacing */
+            position: relative;
+        }
+
+        .sticky-view {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: black;
+        }
+
+        /* Background Layers Container */
+        .layers-container {
+            position: absolute;
+            top: 15vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 80vh;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7; /* Make images slightly recede into background */
+        }
+
+        .layer-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .float-1 { animation: float 8s ease-in-out infinite; }
+        .float-2 { animation: float 7s ease-in-out infinite 1s; }
+        .float-3 { animation: float 9s ease-in-out infinite 2s; }
+        .float-4 { animation: float 6s ease-in-out infinite 0.5s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .layer-img {
+            width: 100%;
+            height: auto;
+            max-width: none;
+            max-height: none;
+            object-fit: contain;
+            will-change: transform, opacity;
+        }
+
+        /* Center Content */
+        .hero-content {
+            z-index: 10;
+            position: relative;
+            text-align: center;
+            max-width: 1000px;
+            padding: 3rem 3rem 0rem 3rem;
+            /* Glassmorphism to ensure text reads well over the complex layers */
+            background: rgba(36, 36, 36, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            line-height: 1.1;
+            margin: 0 0 1.5rem 0;
+            color: var(--text-white);
+            text-transform: uppercase;
+            text-shadow: 2px 4px 15px rgba(0,0,0,0.8);
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            display: block;
+        }
+
+        h1 .protecting {
+            color: var(--text-white);
+        }
+
+        h1 .powering {
+            color: var(--text-light-grey);
+            opacity: 0.9;
+        }
+
+        h1 .accent-text {
+            color: var(--primary-red);
+        }
+
+
+        
+        .certs-banner {
+            background-color: #121212;
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+        
+        .certs-banner h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            margin-bottom: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0 2rem;
+        }
+
+        .certs-logos-wrapper {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .certs-logos {
+            display: inline-block;
+            animation: marquee 35s linear infinite reverse;
+        }
+
+        .certs-logos:hover {
+            animation-play-state: paused;
+        }
+
+        .certs-logos span {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #ccc;
+            font-size: 1.2rem;
+            margin: 0 4rem;
+            display: inline-block;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .certs-logos span b {
+            color: var(--primary-red);
+        }
+
+        p.subheading {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            margin: 0 auto 3.5rem auto;
+            color: var(--text-light-grey);
+            max-width: 90%;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1.2rem 2.8rem;
+            border: 2px solid var(--accent-red);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(231, 61, 53, 0.25), 
+                        inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.25), transparent);
+            transform: skewX(-25deg);
+            transition: all 0.6s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: #d12e27;
+            border-color: #d12e27;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(231, 61, 53, 0.4);
+        }
+
+        .cta-btn:hover::before {
+            left: 200%;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            color: var(--accent-orange);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* custom css - my me */
+        .break-text {
+            display: block;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 1.5rem 5%;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .nav-logo {
+                height: 50px;
+            }
+            .hero-content {
+                padding: 1.5rem 1rem 1rem 1rem;
+                margin: 0 0.5rem;
+                width: 100%;
+                max-width: calc(100vw - 1rem);
+                box-sizing: border-box;
+            }
+            h1 {
+                font-size: clamp(1.2rem, 6vw, 1.8rem);
+            }
+            h1 span {
+                white-space: nowrap;
+            }
+            p.subheading {
+                font-size: 0.9rem;
+                margin: 0 auto 1rem auto;
+                line-height: 1.5;
+                text-align: justify;
+            }
+            .break-text {
+                white-space: normal;
+                display: block;
+                margin-top: 0.8rem;
+                text-align: justify;
+            }
+            .layer-wrapper {
+                width: 100vw;
+                height: 100vh;
+            }
+            .layer-img {
+                width: 100vw;
+                height: 100vh;
+                object-fit: cover;
+            }
+            .trust-logos span, .certs-logos span {
+                font-size: 0.9rem;
+                margin: 0 1.5rem;
+            }
+            .trust-banner h3, .certs-banner h4 {
+                font-size: 0.8rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="texture-overlay"></div>
+    <div class="dust-overlay"></div>
+
+    <div class="scroll-container" id="scroll-container">
+        <div class="sticky-view">
+            
+            <!-- Navigation Bar -->
+            <nav class="nav-bar">
+                <img src="assets/ssms-logo.png" alt="SSMS Logo" class="nav-logo">
+                <img src="assets/spot-fire-logo.png" alt="Spot Fire Logo" class="nav-logo">
+            </nav>
+
+            <div class="layers-container">
+                <!-- Layer 3: Human Element (Back) -->
+                <div class="layer-wrapper float-3"><img src="assets/layer3.png" alt="Human Element" class="layer-img" id="layer3" style="display:none;"></div>
+                <!-- Layer 1: Blueprint (Middle) -->
+                <div class="layer-wrapper float-1">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="assets/mobile-layer-1-2.png">
+                        <img src="assets/layer-1-2.png" alt="Blueprint Base" class="layer-img" id="layer1" >
+                    </picture>
+                </div>
+                <!-- Layer 2: Mechanics (Front) -->
+                <div class="layer-wrapper float-2"><img src="assets/layer2.png" alt="Mechanics" class="layer-img" id="layer2" style="display:none;"></div>
+                <!-- Layer 4: Placeholder (Hidden) -->
+                <div class="layer-wrapper float-4"><img src="assets/layer4.png" alt="Placeholder" class="layer-img" id="layer4" style="display:none;"></div>
+            </div>
+
+            <div class="hero-content" id="hero-content-box">
+                <h1 id="hero-heading">
+                    <span class="protecting">3M+ Working Hours.</span>
+                    <span class="powering">Zero Fatalities.</span>
+                    <span class="accent-text">One Partner.</span>
+                </h1>
+                <p class="subheading" id="hero-subheading">
+                    Training &middot; Consultancy &middot; Equipment &middot; Installation &middot; Maintenance 
+                    <span class="break-text"><i>everything your organization needs to stay safe compliant, and protected.</i></span>
+                </p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Trust Banner -->
+    <section class="trust-banner">
+        <h3>Trusted by industry leaders to protect their people and assets:</h3>
+        <div class="trust-logos-wrapper">
+            <div class="trust-logos">
+                <span>PEPSICO</span>
+                <span>HAIER</span>
+                <span>UNILEVER</span>
+                <span>HBL</span>
+                <span>METRO</span>
+                <!-- Duplicate for seamless loop -->
+                <span>PEPSICO</span>
+                <span>HAIER</span>
+                <span>UNILEVER</span>
+                <span>HBL</span>
+                <span>METRO</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certs-banner">
+        <h4>Certified & Authorized:</h4>
+        <div class="certs-logos-wrapper">
+            <div class="certs-logos">
+                <span>UL Listed</span>
+                <span>EN Approved</span>
+                <span>NFPA Compliant</span>
+                <span>ISO 9001 / 14001 / 45001</span>
+                <span>ASSP Member</span>
+                <span><b>Sole Distributor</b> &mdash; TNA UK</span>
+                <span><b>Sole Distributor</b> &mdash; Brand Master</span>
+                <span><b>Auth. Distributor</b> &mdash; ASENWARE</span>
+                <!-- duplicate for seamless loop -->
+                <span>UL Listed</span>
+                <span>EN Approved</span>
+                <span>NFPA Compliant</span>
+                <span>ISO 9001 / 14001 / 45001</span>
+                <span>ASSP Member</span>
+                <span><b>Sole Distributor</b> &mdash; TNA UK</span>
+                <span><b>Sole Distributor</b> &mdash; Brand Master</span>
+                <span><b>Auth. Distributor</b> &mdash; ASENWARE</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const layer1 = document.getElementById('layer1');
+            const layer2 = document.getElementById('layer2');
+            const layer3 = document.getElementById('layer3');
+            const layer4 = document.getElementById('layer4');
+            const heroBox = document.getElementById('hero-content-box');
+
+            // Initialize transforms to be fully constructed
+            layer1.style.transform = `translateY(0px) scale(1)`;
+            layer2.style.transform = `translateY(0px) scale(1)`;
+            layer3.style.transform = `translateY(0px) scale(1)`;
+            layer4.style.transform = `translateY(0px) scale(1)`;
+            heroBox.style.transform = `translateY(0px)`;
+            heroBox.style.opacity = 1;
+
+            const updateLayers = () => {
+                // Get scroll position relative to the scroll container
+                const container = document.getElementById('scroll-container');
+                const scrollPos = window.scrollY - container.offsetTop;
+                // Max scroll is container height minus viewport height
+                const maxScroll = container.offsetHeight - window.innerHeight;
+                
+                // Clamp fraction between 0 and 1
+                let scrollFraction = scrollPos / maxScroll;
+                if (scrollFraction < 0) scrollFraction = 0;
+                if (scrollFraction > 1) scrollFraction = 1;
+
+                // Reverse logic: Layers start constructed (opacity 1) and fly away (opacity 0)
+                
+                // Hero content and layers fade out simultaneously across the full scroll distance
+                const oValue = Math.max(0, Math.min(1, 1 - scrollFraction));
+                
+                heroBox.style.opacity = oValue;
+                heroBox.style.transform = `translateY(${-(1 - oValue) * 40}px)`;
+
+                layer1.style.opacity = oValue;
+                layer1.style.transform = `translateY(${-(1 - oValue) * 120}px) scale(${1 + (1 - oValue) * 0.15})`;
+
+                layer2.style.opacity = oValue;
+                layer2.style.transform = `translateY(${-(1 - oValue) * 120}px) scale(${1 + (1 - oValue) * 0.15})`;
+
+                layer3.style.opacity = oValue;
+                layer3.style.transform = `translateY(${-(1 - oValue) * 120}px) scale(${1 + (1 - oValue) * 0.15})`;
+                
+                layer4.style.opacity = oValue;
+                layer4.style.transform = `translateY(${-(1 - oValue) * 120}px) scale(${1 + (1 - oValue) * 0.15})`;
+            };
+
+            window.addEventListener('scroll', updateLayers);
+            // Initial call to set initial state
+            updateLayers();
+        });
+    </script>
+</body>
+</html>

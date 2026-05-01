@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSMS - Sustainable Safety & Management Solutions</title>
+    <meta name="description" content="SSMS provides high-conversion safety consultancy, QHSE training, fire protection, and equipment supply. Safety is in our DNA. Established 2014.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <nav class="glass-nav">
+                <div class="logo">SSMS</div>
+                <div class="nav-links">
+                    <a href="#services">Services</a>
+                    <a href="#about">About</a>
+                    <a href="#clients">Clients</a>
+                    <button class="cta-btn">Connect With Us</button>
+                </div>
+            </nav>
+
+            <!-- Master Continuous Animation Sequence -->
+            <section class="master-sequence" id="master-pin">
+                <img src="assets/hero.png" alt="Safety Professional" class="hero-bg">
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <h1 class="reveal-text">Sustainable Safety &<br><span class="accent">Management Solutions</span></h1>
+                    <p class="slogan">For Better Protection</p>
+                    <div class="dna-container">
+                        <p class="vision">Safety in our DNA</p>
+                    </div>
+                </div>
+
+                <!-- Central Animation Stage -->
+                <div class="orchestration-center">
+                    
+                    <!-- The 4 Orbiting Service Hexagons -->
+                    <div class="hex-wrapper ppe-hex orbiter">
+                        <div class="hexagon hexagon-accent">
+                            <i class="ph ph-shield-check"></i>
+                            <span class="hex-label">CONSULTANCY</span>
+                        </div>
+                    </div>
+                    <div class="hex-wrapper training-hex orbiter">
+                        <div class="hexagon">
+                            <i class="ph ph-hard-hat"></i>
+                            <span class="hex-label">TRAINING</span>
+                        </div>
+                    </div>
+                    <div class="hex-wrapper fire-hex orbiter">
+                        <div class="hexagon">
+                            <i class="ph ph-flame"></i>
+                            <span class="hex-label">FIRE PROTECTION</span>
+                        </div>
+                    </div>
+                    <div class="hex-wrapper equipment-hex orbiter">
+                        <div class="hexagon hexagon-accent">
+                            <i class="ph ph-factory"></i>
+                            <span class="hex-label">EQUIPMENT</span>
+                        </div>
+                    </div>
+
+                    <!-- The Core Hexagon (Services -> Stats) -->
+                    <div class="hex-wrapper core-center-hex">
+                        <div class="hexagon core-bg">
+                            <div class="core-content is-services">
+                                <h2>SERVICES</h2>
+                            </div>
+                            <div class="core-content is-stats">
+                                <span class="counter">0</span>
+                                <p class="stat-label">SAFE WORKING HOURS</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Founder Professional Experience Box -->
+                    <div class="founder-bio">
+                        <div class="profile-card glass-card">
+                            <img src="assets/profile.png" alt="Founder" class="profile-img">
+                            <div class="profile-info">
+                                <h2>Syed Muhammad<br>Farhan Usman</h2>
+                                <p class="position">Senior Consultant & Founder</p>
+                                <p class="bio-text">Over 10 years of pioneering safety, ISO certifications, and enterprise risk management across industrial sectors.</p>
+                                <div class="badge-float">ASSP BADGE</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="distributor-ticker">
+                    <div class="ticker-wrapper">
+                        <span>AUTHORIZED DISTRIBUTOR:</span>
+                        <span class="brand">MASTER</span>
+                        <span class="brand">ANAFGROUP</span>
+                        <span class="brand">ASENWARE</span>
+                        <span>|</span>
+                        <span class="brand">MASTER</span>
+                        <span class="brand">ANAFGROUP</span>
+                        <span class="brand">ASENWARE</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Clients Network -->
+            <section class="clients" id="clients">
+                <h2>Our Valued Clients</h2>
+                <div class="client-honeycomb">
+                    <div class="hex-row">
+                        <div class="hex-wrapper client-hex"><div class="hexagon">PepsiCo</div></div>
+                        <div class="hex-wrapper client-hex"><div class="hexagon hexagon-accent">McDonald’s</div></div>
+                        <div class="hex-wrapper client-hex"><div class="hexagon">Shan Foods</div></div>
+                    </div>
+                    <div class="hex-row even-row">
+                        <div class="hex-wrapper client-hex"><div class="hexagon">NetSol</div></div>
+                        <div class="hex-wrapper client-hex"><div class="hexagon hexagon-accent">HBL</div></div>
+                        <div class="hex-wrapper client-hex"><div class="hexagon">Teradata</div></div>
+                    </div>
+                    <div class="hex-row">
+                        <div class="hex-wrapper client-hex"><div class="hexagon">Interloop</div></div>
+                        <div class="hex-wrapper client-hex"><div class="hexagon">Sapphire</div></div>
+                        <div class="hex-wrapper client-hex"><div class="hexagon hexagon-accent">Packages Ltd</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-contact">
+                        <h3>Let's Secure Your Future</h3>
+                        <div class="pulse-contact glass-card">
+                            <p>info@ssms.com.pk</p>
+                            <p>Cell: +92 xxx xxxxxxx</p>
+                        </div>
+                    </div>
+                    <div class="offices">
+                        <div class="office">
+                            <h5>Main Office</h5>
+                            <p>xxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                        </div>
+                        <div class="office">
+                            <h5>Branch Office</h5>
+                            <p>xxxxxxxxxxxxxxxxxxxx</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 SSMS - Est. 2014. All Rights Reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
